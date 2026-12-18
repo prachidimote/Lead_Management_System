@@ -35,4 +35,17 @@ class Database extends Config
             'time'     => 'H:i:s',
         ],
     ];
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $sslCa = env('database.default.sslCA');
+        if ($sslCa) {
+            $this->default['encrypt'] = [
+                'ssl_ca'     => (string) $sslCa,
+                'ssl_verify' => true,
+            ];
+        }
+    }
 }
